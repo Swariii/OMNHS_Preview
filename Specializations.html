@@ -1,0 +1,308 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Specializations | Oriental Mindoro National High School</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2e8f4f; /* stronger pure green */
+            --primary-dark: #1f6a3a; /* deep green */
+            --accent: #f0d24a; /* yellow accent */
+            --bg-light: #f3faf6;
+            --bg-junior: #dbf2e4; /* green-tinted background */
+            --bg-senior-academic: #fffbe6;
+            --bg-senior-technical: #edf4ff;
+            --text-main: #1e2b22;
+            --text-muted: #4e6b5c;
+            --border-light: #d3e3da;
+        }
+
+       
+
+        /* MAIN CONTENT */
+        .content {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--accent);
+            padding-left: 12px;
+        }
+
+        /* DEFAULT GRID (2 Columns) */
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* This makes it 2 per row */
+            gap: 28px;
+            margin-bottom: 50px;
+        }
+
+        .sub-strand {
+            display: flex;
+            gap: 20px;
+        }
+
+            .sub-strand > div {
+                flex: 1;
+                padding: 20px;
+                border-radius: 8px;
+            }
+
+        /* CARDS */
+        .spec-card {
+            background-color: #fff;
+            border: 1px solid var(--border-light);
+            border-left: 4px solid var(--primary);
+            padding: 28px;
+            text-align: center;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+            .spec-card:hover {
+                border-left-color: var(--accent);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                transform: translateY(-5px);
+            }
+
+        .img-wrapper {
+            width: 100%;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background-color: #f0f0f0;
+        }
+
+            .img-wrapper img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.3s ease;
+                cursor: pointer;
+            }
+
+                .img-wrapper img:hover {
+                    transform: scale(1.05);
+                }
+
+        .spec-card h3 {
+            margin: 0 0 12px;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .spec-card p {
+            margin: 0;
+            font-size: 14.5px;
+            color: var(--text-muted);
+        }
+
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sub-strand {
+                flex-direction: column;
+            }
+        }
+
+        /* Forces Senior High Main Strands to stack vertically so cards have room */
+        .senior-stack {
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <nav class="navbar">
+        <!-- Top Header -->
+        <div class="header-top">
+            <div class="nav-left">
+                <img src="omnhs logo.jpg" alt="OMNHS Logo" class="logo">
+                <div class="school-title">
+                    <h1>Oriental Mindoro National High School</h1>
+                    <p>OMNHS - San Vicente East, Calapan City, Oriental Mindoro</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Centered Navigation Links -->
+        <div class="nav-links-container">
+            <div class="nav-links">
+                <a href="HomePage.html"><i class="fas fa-home"></i> Home</a>
+                <div class="dropdown">
+                    <a href="#" class="dropdown-toggle"><i class="fas fa-newspaper"></i> News <i class="fas fa-caret-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="balitang-orminians.html"><i class="fas fa-book-open"></i> Balitang Orminians</a></li>
+                        <li><a href="announcements.html"><i class="fas fa-bullhorn"></i> Announcements</a></li>
+                    </ul>
+                </div>
+                <a href="Specializations.html"><i class="fas fa-graduation-cap"></i> Specializations</a>
+                <a href="index.php"><i class="fas fa-file-alt"></i>Request Form 137</a>
+                <a href="HomePage.html#virtual-card"><i class="fas fa-file-alt"></i> Virtual Report Card</a>
+                <a href="HomePage.html#enrollment"><i class="fas fa-edit"></i> E-enrollment</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="content">
+
+        <section style="background-color: var(--bg-junior); padding: 50px 20px; margin-bottom: 30px;" class="animate">
+            <h2 class="section-title">Junior High School</h2>
+            <div class="spec-grid">
+                <div class="spec-card">
+                    <div class="img-wrapper"><img src="ste1.png" alt="STE Program"></div>
+                    <h3>STE Program</h3>
+                    <p>For learners interested in science, engineering, research, and advanced mathematics.</p>
+                </div>
+
+                <div class="spec-card">
+                    <div class="img-wrapper"><img src="spj1.png" alt="Journalism"></div>
+                    <h3>SPJ Program</h3>
+                    <p>Develops skills in writing, reporting, broadcasting, and responsible media production.</p>
+                </div>
+
+                <div class="spec-card">
+                    <div class="img-wrapper"><img src="sports.jpg" alt="Special Program in the Arts"></div>
+                    <h3>SPA Program</h3>
+                    <p>Focuses on visual arts, music, dance, theater, and creative expression for artistically inclined students.</p>
+                </div>
+
+                <div class="spec-card">
+                    <div class="img-wrapper"><img src="sports.jpg" alt="Special Program in Sports"></div>
+                    <h3>SPS Program</h3>
+                    <p>Designed for student-athletes, enhancing physical fitness, sports skills, discipline, and teamwork.</p>
+                </div>
+
+                <div class="spec-card">
+                    <div class="img-wrapper"><img src="cookery.png" alt="Cookery"></div>
+                    <h3>Cookery</h3>
+                    <p>Provides hands-on training in food preparation, kitchen safety, and basic culinary skills.</p>
+                </div>
+
+                <div class="spec-card">
+                    <div class="img-wrapper"><img src="food.png" alt="Food Processing"></div>
+                    <h3>Food Processing</h3>
+                    <p>Introduces methods of food preservation, packaging, and quality control for food products.</p>
+                </div>
+
+                <div class="spec-card">
+                    <div class="img-wrapper"><img src="css.png" alt="Computer Systems Servicing"></div>
+                    <h3>Computer Systems Servicing</h3>
+                    <p>Develops skills in computer hardware servicing, networking, and basic technical support.</p>
+                </div>
+
+                <div class="spec-card">
+                    <div class="img-wrapper"><img src="regular.png" alt="Regular Program"></div>
+                    <h3>Regular (No Specialization)</h3>
+                    <p>Offers the standard academic curriculum focusing on core subjects and holistic development.</p>
+                </div>
+            </div>
+
+            </div>
+        </section>
+
+        <section style="margin-bottom:50px;" class="animate">
+            <h2 class="section-title">Senior High School</h2>
+
+            <div class="sub-strand senior-stack">
+
+                <div style="background-color: var(--bg-senior-academic);">
+                    <h3 class="section-title" style="border-left: 5px solid var(--primary); font-size:24px;">Academic Strand</h3>
+
+                    <div class="spec-grid">
+                        <div class="spec-card">
+                            <div class="img-wrapper"><img src="humss.png" alt="Humanities"></div>
+                            <h3>Humanities and Social Sciences</h3>
+                            <p>Focuses on social studies, communication, and literature.</p>
+                        </div>
+                        <div class="spec-card">
+                            <div class="img-wrapper"><img src="stem.png" alt="STEM"></div>
+                            <h3>STEM</h3>
+                            <p>Focuses on advanced math, science, and technology subjects.</p>
+                        </div>
+                        <div class="spec-card">
+                            <div class="img-wrapper"><img src="abm.jpg" alt="ABM"></div>
+                            <h3>ABM</h3>
+                            <p>Focuses on business, management, and entrepreneurship skills.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background-color: var(--bg-senior-technical);">
+                    <h3 class="section-title" style="border-left: 5px solid var(--primary); font-size:24px;">Technical-Vocational Strand</h3>
+
+                    <div class="spec-grid">
+                        <div class="spec-card">
+                            <div class="img-wrapper"><img src="ict-cp.png" alt="ICT"></div>
+                            <h3>ICT - Computer Programming</h3>
+                            <p>Focuses on computer systems, programming, and digital skills.</p>
+                        </div>
+                        <div class="spec-card">
+                            <div class="img-wrapper"><img src="ict-css.jpg" alt="CSS"></div>
+                            <h3>ICT - Computer Systems Servicing</h3>
+                            <p>.</p>
+                        </div>
+                        <div class="spec-card">
+                            <div class="img-wrapper"><img src="he.png" alt="Home Economics"></div>
+                            <h3>Home Economics</h3>
+                            <p>Focuses on culinary, caregiving, and lifestyle management skills.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Services</h4>
+                <a href="HomePage.html#virtual-card">Virtual Report Card</a>
+                <a href="HomePage.html#enrollment">E-enrollment</a>
+                <a href="index.php">Form 137 Request</a>
+            </div>
+            <div class="footer-section">
+                <h4>About</h4>
+                <a href="about-website.html#about-us">About Us</a>
+                <a href="about-website.html#mission">Our Mission</a>
+                <a href="about-website.html#team">Our Team</a>
+                <a href="about-website.html#history">History</a>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <a href="Supports.php">FAQs</a>
+                <a href="Supports.php#contact-section">Contact</a>
+                <a href="Supports.php#support-header">Help Center</a>
+                <a href="Supports.php#privacy-policy">Privacy Policy</a>
+                <a href="Supports.php#terms-of-use">Terms of Use</a>
+            </div>
+            <div class="footer-section">
+                <h4>Social Media</h4>
+                <a href="https://www.facebook.com/omnhsofficialpage"><i class="fab fa-facebook"></i> Facebook</a>
+            </div>
+        </div>
+        <p>&copy; 2026 Oriental Mindoro National High School. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

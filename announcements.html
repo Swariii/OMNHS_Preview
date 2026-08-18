@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>School Announcements</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      main {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      .announcement {
+        background-color: #ffffff;
+        border-left: 6px solid #1f6d3a;
+        border-radius: 6px;
+        padding: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .announcement:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .announcement h2 {
+        margin-top: 0;
+        color: #1f6d3a;
+      }
+
+      .date {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 10px;
+      }
+
+      .content {
+        display: none;
+        margin-top: 15px;
+        line-height: 1.6;
+      }
+
+      .read-more {
+        margin-top: 10px;
+        background-color: #1f6d3a;
+        color: #ffffff;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .read-more:hover {
+        background-color: #154d29;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <!-- Top Header -->
+      <div class="header-top">
+        <div class="nav-left">
+          <img src="omnhs logo.jpg" alt="OMNHS Logo" class="logo" />
+          <div class="school-title">
+            <h1>Oriental Mindoro National High School</h1>
+            <p>OMNHS - San Vicente East, Calapan City, Oriental Mindoro</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Centered Navigation Links -->
+      <div class="nav-links-container">
+        <div class="nav-links">
+          <a href="HomePage.html"><i class="fas fa-home"></i> Home</a>
+          <div class="dropdown">
+            <a href="#" class="dropdown-toggle"
+              ><i class="fas fa-newspaper"></i> News
+              <i class="fas fa-caret-down"></i
+            ></a>
+            <ul class="dropdown-menu">
+              <li>
+                <a href="balitang-orminians.html"
+                  ><i class="fas fa-book-open"></i> Balitang Orminians</a
+                >
+              </li>
+              <li>
+                <a href="announcements.html"
+                  ><i class="fas fa-bullhorn"></i> Announcements</a
+                >
+              </li>
+            </ul>
+          </div>
+          <a href="Specializations.html"
+            ><i class="fas fa-graduation-cap"></i> Specializations</a
+          >
+          <a href="index.php"
+            ><i class="fas fa-file-alt"></i>Request Form 137</a
+          >
+          <a href="HomePage.html#virtual-card"
+            ><i class="fas fa-file-alt"></i> Virtual Report Card</a
+          >
+          <a href="HomePage.html#enrollment"
+            ><i class="fas fa-edit"></i> E-enrollment</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Announcement 1 -->
+      <div class="announcement">
+        <h2>Suspension of Afternoon Classes</h2>
+        <div class="date">January 9, 2026</div>
+        <button class="read-more" onclick="toggleContent(this)">
+          Read More
+        </button>
+
+        <div class="content">
+          <p>
+            Please be informed that afternoon classes are suspended today due to
+            unfavorable weather conditions. Morning classes will continue as
+            scheduled.
+          </p>
+          <p>
+            Students are advised to monitor official school channels for further
+            updates.
+          </p>
+          <p><strong>— School Administration</strong></p>
+        </div>
+      </div>
+
+      <!-- Announcement 2 -->
+      <div class="announcement">
+        <h2>Upcoming School Orientation</h2>
+        <div class="date">January 15, 2026</div>
+        <button class="read-more" onclick="toggleContent(this)">
+          Read More
+        </button>
+
+        <div class="content">
+          <p>
+            A school orientation will be conducted for all new students and
+            parents on the indicated date at the school auditorium.
+          </p>
+          <p>
+            Attendance is highly encouraged to ensure awareness of school
+            policies and programs.
+          </p>
+          <p><strong>— Office of the Principal</strong></p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <div class="footer-section">
+          <h4>Services</h4>
+          <a href="HomePage.html#virtual-card">Virtual Report Card</a>
+          <a href="HomePage.html#enrollment">E-enrollment</a>
+          <a href="index.php">Form 137 Request</a>
+        </div>
+        <div class="footer-section">
+          <h4>About</h4>
+          <a href="about-website.html#about-us">About Us</a>
+          <a href="about-website.html#mission">Our Mission</a>
+          <a href="about-website.html#team">Our Team</a>
+          <a href="about-website.html#history">History</a>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <a href="Supports.php">FAQs</a>
+          <a href="Supports.php#contact-section">Contact</a>
+          <a href="Supports.php#support-header">Help Center</a>
+          <a href="Supports.php#privacy-policy">Privacy Policy</a>
+          <a href="Supports.php#terms-of-use">Terms of Use</a>
+        </div>
+        <div class="footer-section">
+          <h4>Social Media</h4>
+          <a href="https://www.facebook.com/omnhsofficialpage"
+            ><i class="fab fa-facebook"></i> Facebook</a
+          >
+        </div>
+      </div>
+      <p>
+        &copy; 2026 Oriental Mindoro National High School. All rights reserved.
+      </p>
+    </footer>
+
+    <script>
+      function toggleContent(button) {
+        const content = button.nextElementSibling;
+
+        if (content.style.display === "block") {
+          content.style.display = "none";
+          button.textContent = "Read More";
+        } else {
+          content.style.display = "block";
+          button.textContent = "Read Less";
+        }
+      }
+    </script>
+
+    <script src="script.js"></script>
+  </body>
+</html>

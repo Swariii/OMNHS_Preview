@@ -1,0 +1,236 @@
+═══════════════════════════════════════════════════════════════════════════════
+              OMNHS FORM 137 REQUEST SYSTEM - QUICK SETUP GUIDE
+═══════════════════════════════════════════════════════════════════════════════
+
+📋 SYSTEM REQUIREMENTS
+───────────────────────────────────────────────────────────────────────────────
+✓ XAMPP (Windows/Linux/Mac) or similar LAMP stack
+✓ PHP 7.4 or higher
+✓ MySQL 5.7 or higher
+✓ Web browser (Chrome, Firefox, Safari, Edge)
+✓ Text editor (Notepad++, VS Code, etc.)
+
+
+
+───────────────────────────────────────────────────────────────────────────────
+
+STEP 1: Install XAMPP
+───────────────────────────────────────────────────────────────────────────────
+1. Download XAMPP from: https://www.apachefriends.org/
+2. Install XAMPP (default settings are fine)
+3. Open XAMPP Control Panel
+4. Start "Apache" and "MySQL" services (click Start buttons)
+
+
+STEP 2: Create Project Folder
+───────────────────────────────────────────────────────────────────────────────
+1. Navigate to your XAMPP installation directory
+2. Go to "htdocs" folder
+3. Create a new folder named: omnhs-form137
+4. Copy ALL project files into this folder
+
+Your folder structure should look like:
+htdocs/
+└── omnhs-form137/
+    ├── ajax/
+    │   └── get_request.php
+    ├── config.php
+    ├── functions.php
+    ├── index.php
+    ├── login.php
+    ├── admin.php
+    ├── logout.php
+    ├── database.sql
+    ├── README.md
+    └── SETUP_GUIDE.txt
+
+
+STEP 3: Create Database
+───────────────────────────────────────────────────────────────────────────────
+1. Open your web browser
+2. Go to: http://localhost/phpmyadmin
+3. Click "New" (left sidebar)
+4. Database name: omnhs
+5. Collation: utf8mb4_unicode_ci
+6. Click "Create" button
+
+
+STEP 4: Import Database Schema
+───────────────────────────────────────────────────────────────────────────────
+1. Select the "omnhs" database (left sidebar)
+2. Click "Import" tab (top menu)
+3. Click "Choose File" button
+4. Navigate to your project folder
+5. Select "database.sql" file
+6. Scroll down and click "Go" button
+7. Wait for "Import has been successfully finished" message
+
+
+STEP 5: Verify Installation
+───────────────────────────────────────────────────────────────────────────────
+1. Open web browser
+2. Go to: http://localhost/omnhs-form137/
+3. You should see the Form 137 Request Portal
+
+
+🔐 DEFAULT ADMIN ACCOUNT
+───────────────────────────────────────────────────────────────────────────────
+Username: admin
+Password: admin123
+
+⚠️  IMPORTANT SECURITY WARNING ⚠️
+Change the default password immediately after first login!
+
+To access admin dashboard:
+1. Go to: http://localhost/omnhs-form137/admin.php
+2. Login with credentials above
+3. Click on your username (top right)
+4. Change your password
+
+
+📞 TESTING THE SYSTEM
+───────────────────────────────────────────────────────────────────────────────
+
+Test 1: Public Request Form
+───────────────────────────────────────────────────────────────────────────────
+1. Go to: http://localhost/omnhs-form137/
+2. Fill out the form with test data:
+   - Requester Name: Juan Dela Cruz
+   - Age: 25
+   - Phone: 09123456789
+   - Email: test@example.com
+   - Student Name: Maria Dela Cruz
+   - LRN: 123456789012 (must be 12 digits)
+   - Grade Level: Grade 12
+   - School Year: 2023-2024
+   - Purpose: Transfer
+3. Check the Data Privacy Consent box
+4. Click "Submit Request"
+5. Check your email for confirmation
+
+Test 2: Admin Dashboard
+───────────────────────────────────────────────────────────────────────────────
+1. Go to: http://localhost/omnhs-form137/admin.php
+2. Login with: admin / admin123
+3. You should see your test request in the list
+4. Click the "eye" icon to view details
+5. Click "Update Status" to change request status
+6. Try the search and filter functions
+
+Test 3: Notifications
+───────────────────────────────────────────────────────────────────────────────
+1. After submitting a request, check admin email
+2. After updating status, check requester email
+3. WhatsApp URLs are logged for manual sending
+
+
+🛠️  TROUBLESHOOTING
+───────────────────────────────────────────────────────────────────────────────
+
+Problem: "Database connection failed"
+Solution:
+• Check if MySQL is running in XAMPP Control Panel
+• Verify database "omnhs" exists in phpMyAdmin
+• Check config.php database credentials (default XAMPP has no password)
+
+Problem: "Page not found" or "404 error"
+Solution:
+• Check if files are in correct folder (htdocs/omnhs-form137/)
+• Verify Apache is running in XAMPP Control Panel
+• Check URL: http://localhost/omnhs-form137/
+
+Problem: "Access denied" on admin page
+Solution:
+• You must login first: http://localhost/omnhs-form137/admin.php
+• Use default credentials: admin / admin123
+
+Problem: "Cannot import database.sql"
+Solution:
+• Make sure you created "omnhs" database first
+• Try copying SQL content and running it in "SQL" tab
+• Check for any error messages in phpMyAdmin
+
+Problem: "Emails not sending"
+Solution:
+• XAMPP doesn't include mail server by default
+• This is normal for local development
+• In production, configure SMTP settings
+
+
+🔧 CUSTOMIZATION
+───────────────────────────────────────────────────────────────────────────────
+
+Change School Name:
+1. Open config.php
+2. Find: define('SCHOOL_NAME', 'Oriental Mindoro National High School');
+3. Change to your school name
+
+Change Colors:
+1. Open any .php file
+2. Find CSS variables in <style> section
+3. Change --primary-color, --secondary-color values
+
+Change Database Password:
+1. Open config.php
+2. Find: define('DB_PASS', '');
+3. Add your MySQL password
+
+Enable Email Notifications:
+1. Install and configure sendmail or SMTP
+2. Update email settings in config.php
+3. Test email functionality
+
+Enable WhatsApp Notifications:
+1. Sign up for WhatsApp API service (Twilio, etc.)
+2. Update WhatsApp API settings in functions.php
+3. Configure notification preferences
+
+
+📊 PRODUCTION DEPLOYMENT
+───────────────────────────────────────────────────────────────────────────────
+
+Security Checklist:
+☐ Change all default passwords
+☐ Set DEBUG_MODE to false in config.php
+☐ Use HTTPS/SSL certificate
+☐ Set proper file permissions (644/755)
+☐ Configure secure session settings
+☐ Set up regular database backups
+☐ Configure production email/SMTP
+☐ Enable error logging
+☐ Set up monitoring
+☐ Test disaster recovery procedures
+
+Server Requirements:
+☐ Linux/Windows Server
+☐ Apache/Nginx web server
+☐ PHP 7.4+ with required extensions
+☐ MySQL 5.7+ or MariaDB
+☐ SSL certificate
+☐ Mail server or SMTP service
+
+
+📞 SUPPORT & DOCUMENTATION
+───────────────────────────────────────────────────────────────────────────────
+
+Full Documentation: README.md
+Database Schema: database.sql
+Configuration: config.php
+Admin Guide: Available in admin dashboard
+
+For technical issues:
+1. Check error logs in logs/error.log
+2. Review audit logs in admin dashboard
+3. Verify system requirements
+4. Check file permissions
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                        END OF QUICK SETUP GUIDE
+═══════════════════════════════════════════════════════════════════════════════
+
+System Version: 1.0.0
+Last Updated: 2024
+Developed for: Oriental Mindoro National High School
+
+🎓 Congratulations! Your OMNHS Form 137 Request System is ready to use!

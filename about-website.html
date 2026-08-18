@@ -1,0 +1,716 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Oriental Mindoro National High School</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Official Website of Oriental Mindoro National High School (OMNHS). Latest news, announcements, and resources for students and parents."
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* MAIN CONTENT */
+      .main {
+        padding: 4rem 6% 2rem;
+      }
+
+      /* ABOUT & TEAM SECTIONS */
+      .animates {
+        text-align: center;
+      }
+
+      .animates h2 {
+        font-size: 2.4rem;
+        margin-bottom: 1.5rem;
+        color: #2f4f4f;
+      }
+
+      .animates p {
+        max-width: 900px;
+        margin: 0 auto 1rem;
+        line-height: 1.8;
+        font-size: 1rem;
+        color: #444;
+      }
+
+      /* MISSION & HISTORY BOX STYLE */
+      .anisecbox {
+        background: #ffffff;
+        padding: 3rem 2.5rem;
+        border-radius: 15px;
+        max-width: 1000px;
+        margin: 0 auto 5rem;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        text-align: center;
+      }
+
+      .anisecbox h2 {
+        font-size: 2.3rem;
+        margin-bottom: 1.5rem;
+        color: #2f4f4f;
+      }
+
+      .anisecbox p {
+        line-height: 1.8;
+        font-size: 1rem;
+        color: #444;
+        margin-bottom: 1rem;
+      }
+
+      /* TEAM SECTION */
+      .team-section {
+        background: #f8f9fa;
+        padding: 4rem 2rem;
+        border-radius: 15px;
+        margin: 3rem 0;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin: 2rem 0;
+      }
+
+      .team-member {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .team-member:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      }
+
+      .team-photo {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .team-member:hover .team-photo {
+        transform: scale(1.05);
+      }
+
+      .team-info {
+        padding: 1.5rem;
+        text-align: center;
+      }
+
+      .team-info h4 {
+        color: #228b22;
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+
+      .team-info p {
+        color: #666;
+        font-size: 1rem;
+        margin: 0;
+      }
+
+      /* Team Modal Styles */
+      .team-modal {
+        display: none;
+        position: fixed;
+        z-index: 10000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.9);
+        cursor: pointer;
+        backdrop-filter: blur(5px);
+      }
+
+      .team-modal-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 0;
+        width: 90%;
+        max-width: 800px;
+        max-height: 90vh;
+        background-color: white;
+        border-radius: 15px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: modalFadeIn 0.3s ease;
+        overflow: hidden;
+      }
+
+      .team-modal-header {
+        background: linear-gradient(135deg, #1a5f1a, #0f3d0f);
+        color: white;
+        padding: 1.5rem;
+        text-align: center;
+        position: relative;
+        border-bottom: 3px solid #ffd700;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .team-modal-header h3 {
+        margin: 0;
+        font-size: 1.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        font-weight: 700;
+      }
+
+      .close-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid #ffd700;
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      .close-btn:hover {
+        background: #ffd700;
+        color: #1a5f1a;
+        transform: scale(1.1);
+      }
+
+      .team-modal-body {
+        padding: 0;
+        text-align: center;
+        background-color: white;
+        max-height: calc(90vh - 80px);
+        overflow: auto;
+      }
+
+      .team-image-container {
+        overflow: auto;
+        max-height: calc(90vh - 120px);
+        cursor: grab;
+      }
+
+      .team-modal-image {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: contain;
+        transition: transform 0.3s ease;
+        transform-origin: center center;
+      }
+
+      .team-zoom-controls {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .team-zoom-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid #ffd700;
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      .team-zoom-btn:hover {
+        background: #ffd700;
+        color: #1a5f1a;
+        transform: scale(1.1);
+      }
+
+      .team-zoom-hint {
+        position: absolute;
+        bottom: 0.5rem;
+        right: 1rem;
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.8);
+        font-style: italic;
+      }
+
+      @keyframes modalFadeIn {
+        from {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .team-modal-content {
+          width: 95%;
+          max-height: 95vh;
+        }
+
+        .team-modal-header h3 {
+          font-size: 1.2rem;
+        }
+
+        .team-modal-body {
+          max-height: calc(95vh - 70px);
+        }
+      }
+
+      .wrap {
+        display: flex;
+        justify-content: center;
+        gap: 2.5rem;
+        flex-wrap: wrap;
+        margin-top: 3rem;
+      }
+
+      .card {
+        background: #ffffff;
+        padding: 2rem;
+        width: 260px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .card h3 {
+        margin-top: 1rem;
+        font-size: 1.2rem;
+        color: #2f4f4f;
+      }
+
+      .card p {
+        font-size: 0.95rem;
+        color: #555;
+      }
+
+      .card-icon {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 15px;
+      }
+
+      .card:hover {
+        transform: scale(1.08);
+        box-shadow:
+          0 0 15px rgba(0, 255, 120, 0.6),
+          0 0 30px rgba(0, 255, 120, 0.4),
+          0 0 45px rgba(0, 255, 120, 0.2);
+      }
+
+      .org-chart-section {
+        text-align: center;
+        margin: 3rem 0;
+        padding: 2rem;
+        background: #f8f9fa;
+        border-radius: 15px;
+      }
+
+      .org-chart-section h3 {
+        color: #228b22;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      .org-chart-section p {
+        color: #666;
+        margin-bottom: 1.5rem;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #228b22 0%, #1f6b1f 100%);
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        box-shadow: 0 4px 15px rgba(34, 139, 34, 0.3);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(34, 139, 34, 0.4);
+        background: linear-gradient(135deg, #1f6b1f 0%, #228b22 100%);
+      }
+
+      .btn-primary:active {
+        transform: translateY(0);
+      }
+
+      #about-us p,
+      #mission p,
+      #history p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        text-align: justify;
+        margin-bottom: 1.5rem;
+      }
+
+      #about-us h2,
+      #mission h2,
+      #history h2 {
+        text-align: center;
+      }
+
+      #about-us,
+      #mission,
+      #history {
+        max-width: 1300px;
+        margin: 0 auto 2rem;
+        padding: 20px 30px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="header-top">
+        <div class="nav-left">
+          <img src="omnhs logo.jpg" alt="OMNHS Logo" class="logo" />
+          <div class="school-title">
+            <h1>Oriental Mindoro National High School</h1>
+            <p>OMNHS - San Vicente East, Calapan City, Oriental Mindoro</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Centered Navigation Links -->
+      <div class="nav-links-container">
+        <div class="nav-links">
+          <a href="HomePage.html"><i class="fas fa-home"></i> Home</a>
+          <div class="dropdown">
+            <a href="#" class="dropdown-toggle"
+              ><i class="fas fa-newspaper"></i> News
+              <i class="fas fa-caret-down"></i
+            ></a>
+            <ul class="dropdown-menu">
+              <li>
+                <a href="balitang-orminians.html"
+                  ><i class="fas fa-book-open"></i> Balitang Orminians</a
+                >
+              </li>
+              <li>
+                <a href="announcements.html"
+                  ><i class="fas fa-bullhorn"></i> Announcements</a
+                >
+              </li>
+            </ul>
+          </div>
+          <a href="Specializations.html"
+            ><i class="fas fa-graduation-cap"></i> Specializations</a
+          >
+          <a href="index.php"
+            ><i class="fas fa-file-alt"></i> Request Form 137</a
+          >
+          <a href="HomePage.html#virtual-card"
+            ><i class="fas fa-file-alt"></i> Virtual Report Card</a
+          >
+          <a href="HomePage.html#enrollment"
+            ><i class="fas fa-edit"></i> E-enrollment</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- ABOUT -->
+      <section id="about-us" class="animate">
+        <h2>About Us</h2>
+        <p>
+          Oriental Mindoro National High School, or OMNHS, is a public high
+          school located in San Vicente East, Calapan City, Oriental Mindoro. It
+          is a school that welcomes students from all kinds of backgrounds and
+          is dedicated to providing education that is not only high in quality
+          but also fair and accessible to everyone. The school believes that
+          every learner deserves the chance to succeed, no matter where they
+          come from, and works hard to support students in reaching their full
+          potential.
+        </p>
+        <p>
+          OMNHS also keeps up with the changes in modern education by using
+          technology in teaching, improving its academic programs, and creating
+          opportunities for students to learn in new and exciting ways. The
+          school doesn't focus only on academics; it also encourages students to
+          develop good values like discipline, respect, responsibility, and
+          teamwork. By combining strong learning programs with
+          character-building activities, OMNHS aims to prepare its students not
+          just for exams, but for life outside the classroom, helping them
+          become responsible, confident, and capable individuals who can
+          contribute positively to their community and the world.
+        </p>
+      </section>
+
+      <!-- MISSION -->
+      <section id="mission" class="animate">
+        <h2>Our Mission</h2>
+        <p>
+          Our goal is to make sure that every Filipino has the opportunity to
+          receive a quality education that is fair, complete, and connected to
+          our own culture. We believe that education should not only teach
+          lessons from books but also help students understand and appreciate
+          their roots, traditions, and values as Filipinos. Schools should be
+          places where learners feel safe, comfortable, and motivated to explore
+          and develop their abilities. We want every student to feel that they
+          are supported, encouraged, and respected, no matter their background
+          or personal challenges. Education should not only focus on academics
+          but also on helping students grow in other areas of life, including
+          their skills, talents, personality, and values. By providing a
+          learner-centered environment, schools can help students reach their
+          highest potential and achieve excellence in whatever they choose to
+          pursue. Furthermore, education should prepare students for real-life
+          situations, teaching them to think critically, solve problems, and
+          work well with others. It should encourage creativity,
+          self-confidence, and a sense of responsibility toward family,
+          community, and country. By creating a positive and motivating learning
+          environment, we can help every Filipino student grow not just as a
+          learner, but as a person who can contribute meaningfully to society.
+        </p>
+      </section>
+
+      <!-- TEAM -->
+      <section id="team" class="team-section">
+        <h2><i class="fas fa-users"></i> Our Team</h2>
+        <p>
+          Meet the dedicated personnel who lead OMNHS toward excellence in
+          education.
+        </p>
+
+        <div class="team-grid">
+          <div
+            class="team-member"
+            onclick="openTeamModal('team1.jpg', 'School Principal')"
+          >
+            <img src="team1.jpg" alt="School Principal" class="team-photo" />
+            <div class="team-info">
+              <h4>School Principal</h4>
+              <p>Head Administrator</p>
+            </div>
+          </div>
+
+          <div
+            class="team-member"
+            onclick="openTeamModal('team2.jpg', 'Assistant Principal')"
+          >
+            <img src="team2.jpg" alt="Assistant Principal" class="team-photo" />
+            <div class="team-info">
+              <h4>Assistant Principal</h4>
+              <p>Academic Affairs</p>
+            </div>
+          </div>
+
+          <div
+            class="team-member"
+            onclick="openTeamModal('team3.jpg', 'Department Head')"
+          >
+            <img src="team3.jpg" alt="Department Head" class="team-photo" />
+            <div class="team-info">
+              <h4>Department Head</h4>
+              <p>Senior High School</p>
+            </div>
+          </div>
+
+          <div
+            class="team-member"
+            onclick="openTeamModal('team4.jpg', 'Department Head')"
+          >
+            <img src="team4.jpg" alt="Department Head" class="team-photo" />
+            <div class="team-info">
+              <h4>Department Head</h4>
+              <p>Junior High School</p>
+            </div>
+          </div>
+
+          <div
+            class="team-member"
+            onclick="openTeamModal('team5.jpg', 'Guidance Counselor')"
+          >
+            <img src="team5.jpg" alt="Guidance Counselor" class="team-photo" />
+            <div class="team-info">
+              <h4>Guidance Counselor</h4>
+              <p>Student Services</p>
+            </div>
+          </div>
+
+          <div
+            class="team-member"
+            onclick="openTeamModal('team6.jpg', 'Registrar')"
+          >
+            <img src="team6.jpg" alt="Registrar" class="team-photo" />
+            <div class="team-info">
+              <h4>Registrar</h4>
+              <p>Records Management</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="org-chart-section">
+          <button id="orgChartBtn" class="btn btn-primary">
+            <i class="fas fa-sitemap"></i>
+            View Organizational Chart
+          </button>
+        </div>
+      </section>
+
+      <!-- HISTORY -->
+      <section id="history" class="animate">
+        <h2>Our History</h2>
+        <p>
+          Oriental Mindoro National High School was established to respond to
+          the growing need for quality education in Calapan City and nearby
+          communities. What started as a small school with limited facilities
+          has now grown into a full-fledged institution with improved
+          classrooms, laboratories, libraries, and other resources to support
+          learning. Over the years, the school has also expanded its programs to
+          include not only core academic subjects but also arts, sports, and
+          other extracurricular activities that help students explore their
+          talents and interests. With the increase in student population, OMNHS
+          has remained committed to giving every learner a fair chance to
+          succeed and reach their full potential.
+        </p>
+        <p>
+          Throughout its history, OMNHS has produced graduates who have achieved
+          excellence in many areas. Students from this school have shown
+          remarkable skills in academics, leadership, the arts, sports, and
+          community service. The school takes pride in these achievements
+          because they reflect not only the hard work of the students but also
+          the dedication of teachers and staff who support them. Even today,
+          OMNHS continues to maintain this proud tradition while also keeping up
+          with modern trends in education, such as using digital tools,
+          innovative teaching methods, and technology to enhance learning. By
+          combining its strong legacy with new approaches, the school ensures
+          that students are well-prepared for both academic success and life
+          beyond the classroom.
+        </p>
+      </section>
+    </main>
+
+    <!-- Team Modal -->
+    <div id="teamModal" class="team-modal" onclick="closeTeamModal(event)">
+      <div class="team-modal-content" onclick="event.stopPropagation()">
+        <div class="team-modal-header">
+          <h3 id="teamModalTitle">Team Member</h3>
+          <button class="close-btn" onclick="closeTeamModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="team-modal-body">
+          <div class="team-image-container">
+            <img id="teamModalImage" src="" alt="" class="team-modal-image" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-container">
+        <div class="footer-section">
+          <h4>Services</h4>
+          <a href="HomePage.html#virtual-card">Virtual Report Card</a>
+          <a href="HomePage.html#enrollment">E-enrollment</a>
+          <a href="index.php">Form 137 Request</a>
+        </div>
+        <div class="footer-section">
+          <h4>About</h4>
+          <a href="about-website.html#about-us">About Us</a>
+          <a href="about-website.html#mission">Our Mission</a>
+          <a href="about-website.html#team">Our Team</a>
+          <a href="about-website.html#history">History</a>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <a href="Supports.php">FAQs</a>
+          <a href="Supports.php#contact-section">Contact</a>
+          <a href="Supports.php#support-header">Help Center</a>
+          <a href="Supports.php#privacy-policy">Privacy Policy</a>
+          <a href="Supports.php#terms-of-use">Terms of Use</a>
+        </div>
+        <div class="footer-section">
+          <h4>Social Media</h4>
+          <a href="https://www.facebook.com/omnhsofficialpage"
+            ><i class="fab fa-facebook"></i> Facebook</a
+          >
+        </div>
+      </div>
+      <p>
+        &copy; 2026 Oriental Mindoro National High School. All rights reserved.
+      </p>
+    </footer>
+
+    <script>
+      // Team Modal Functions
+      function openTeamModal(imageSrc, title) {
+        document.getElementById("teamModalImage").src = imageSrc;
+        document.getElementById("teamModalImage").alt = title;
+        document.getElementById("teamModalTitle").textContent = title;
+        document.getElementById("teamModal").style.display = "block";
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeTeamModal(event) {
+        if (
+          !event ||
+          event.target === document.getElementById("teamModal") ||
+          event.currentTarget.classList.contains("close-btn")
+        ) {
+          document.getElementById("teamModal").style.display = "none";
+          document.body.style.overflow = "";
+        }
+      }
+
+      // Close modal on Escape key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          document.getElementById("teamModal").style.display = "none";
+          document.body.style.overflow = "";
+        }
+      });
+    </script>
+
+    <script src="script.js"></script>
+  </body>
+</html>
